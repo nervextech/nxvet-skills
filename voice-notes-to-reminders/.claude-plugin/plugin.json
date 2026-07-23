@@ -1,0 +1,21 @@
+{
+  "name": "voice-notes-to-reminders",
+  "displayName": "Voice Notes to Reminders",
+  "description": "Turn NxVET voice notes into local reminders, calendar events (.ics), and a daily triage note \u2014 entirely on your own machine, no send paths.",
+  "version": "1.0.0",
+  "author": {
+    "name": "NerveX",
+    "email": "support@nx.vet"
+  },
+  "homepage": "https://api.nx.vet/skills.html#voice-notes",
+  "repository": "https://github.com/nervextech/nxvet-skills",
+  "license": "MIT",
+  "keywords": [
+    "nxvet",
+    "voice-notes",
+    "reminders",
+    "calendar",
+    "ics",
+    "veterinary"
+  ]
+}

@@ -1,0 +1,12 @@
+# Never commit secrets or per-user runtime artifacts
+.env
+*.env
+state/
+output/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
