@@ -38,11 +38,21 @@ Browse them on the [NxVET Skills gallery](https://api.nx.vet/skills.html).
 
 ## What you'll need
 
-- A NxVET API key — [app.nx.vet → Integrations → API Keys](https://app.nx.vet/integrations)
-  (starts `nxvet_sk_`). Keep it private; the skills store it locally and never send it anywhere
-  but `app.nx.vet`.
-- Optionally, the hosted [NxVET MCP server](https://api.nx.vet/mcp.html) so your assistant can
-  call the API as tools.
+1. **A NxVET account.** These skills work with data from the NxVET veterinary platform. If your
+   clinic isn't set up yet, create an account at **[app.nx.vet](https://app.nx.vet/)**.
+2. **A NxVET API key** — [app.nx.vet → Integrations → API Keys](https://app.nx.vet/integrations)
+   (starts `nxvet_sk_`). Keep it private; the skills store it locally and never send it anywhere
+   but `app.nx.vet`.
+3. **An NxHUB device** (for the voice-note skill). NxHUB is the ambient recording device that
+   captures the voice notes and conversations these skills turn into reminders and records. Get
+   one at **[nx.vet/products/nxhub](https://nx.vet/products/nxhub)**.
+4. Optionally, the hosted [NxVET MCP server](https://api.nx.vet/mcp.html) so your assistant can
+   call the API as tools.
+
+> **Building on NxVET?** The whole platform is designed for open, AI-friendly integration — see
+> the [developer portal](https://api.nx.vet/), grab the [AI-agent reference](https://api.nx.vet/llms-full.txt),
+> and connect the [MCP server](https://api.nx.vet/mcp.html). Don't have hardware yet? Start at
+> [app.nx.vet](https://app.nx.vet/) and add an [NxHUB](https://nx.vet/products/nxhub).
 
 ## Safety
 

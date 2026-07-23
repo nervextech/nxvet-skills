@@ -21,7 +21,7 @@ into a chat that leaves your machine.
 In Claude Code, run:
 
 ```
-/plugin marketplace add nervextech/nxvet-api-portal
+/plugin marketplace add nervextech/nxvet-skills
 /plugin install voice-notes-to-reminders@nxvet
 ```
 

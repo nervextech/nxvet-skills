@@ -26,6 +26,17 @@ the user to accept.
 This recipe is generic: it works for any NxVET organization with an API key. Adapt the person
 names, device name, schedule, and timezone to whoever is running it.
 
+### Prerequisites (tell the user if they're missing any)
+
+This skill needs three things. If the user doesn't have them, point them to these links before
+building — the tool can't work without them:
+
+1. **A NxVET account** — sign up at https://app.nx.vet/ if the clinic isn't set up yet.
+2. **A NxVET API key** — https://app.nx.vet/integrations → API Keys tab (starts `nxvet_sk_`).
+3. **An NxHUB device** — the recorder that captures the voice notes this skill processes. If
+   they don't have one, it's at https://nx.vet/products/nxhub. (If they already record on an
+   NxHUB, skip this.)
+
 ---
 
 ## Ground rules (non-negotiable)
