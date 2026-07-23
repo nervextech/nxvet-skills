@@ -1,0 +1,14 @@
+{
+  "name": "clinic-activity-report",
+  "displayName": "Clinic Activity Report",
+  "description": "Weekly plain-English clinic activity report for a veterinary clinic owner — recording volume, per-device/day breakdown, week-over-week trend, and health flags. Read-only and local.",
+  "version": "1.0.0",
+  "author": {
+    "name": "NerveX",
+    "email": "support@nx.vet"
+  },
+  "homepage": "https://api.nx.vet/skills.html#clinic-activity-report",
+  "repository": "https://github.com/nervextech/nxvet-skills",
+  "license": "MIT",
+  "keywords": ["nxvet", "clinic", "report", "analytics", "owner", "dashboard", "veterinary"]
+}

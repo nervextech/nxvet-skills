@@ -33,6 +33,7 @@ Each skill's `INSTALL.md` has per-agent notes (Claude Code, Codex, Cursor, plain
 | Skill | What it does |
 |---|---|
 | [voice-notes-to-reminders](voice-notes-to-reminders/) | Turn NxVET voice notes into **local** reminders, calendar events (`.ics`), and a daily triage note — entirely on your own machine, no send paths. |
+| [clinic-activity-report](clinic-activity-report/) | A weekly plain-English **clinic activity report** for owners/managers — recording volume, per-device and per-day breakdown, week-over-week trend, and health flags (silent devices, old firmware, failing webhooks). Read-only and local. |
 
 Browse them on the [NxVET Skills gallery](https://api.nx.vet/skills.html).
 
