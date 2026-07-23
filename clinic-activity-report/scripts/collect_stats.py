@@ -80,8 +80,49 @@ def load_config():
     return {}
 
 
-def api_get(path, key, params=None, tries=5):
-    """GET returning (json_or_none, headers). Backs off on 429/5xx."""
+CACHE_DIR = os.path.join(PROJECT, "state", "http_cache")
+# The NxVET API does not send ETag/Cache-Control headers, so conditional (304)
+# requests aren't possible. Instead we use a short client-side TTL cache: a
+# repeat request for the same URL within CACHE_TTL_S reuses the local copy and
+# makes NO API call at all. This is what keeps re-runs cheap. TTL is short so a
+# scheduled weekly run always gets fresh data. Override with CACHE_TTL_S env.
+CACHE_TTL_S = int(os.environ.get("CACHE_TTL_S", "600"))  # 10 minutes default
+
+
+def _cache_path(url):
+    import hashlib
+    return os.path.join(CACHE_DIR, hashlib.sha1(url.encode()).hexdigest() + ".json")
+
+
+def _cache_get(url, now_s):
+    p = _cache_path(url)
+    if not os.path.exists(p):
+        return None
+    if now_s - os.path.getmtime(p) > CACHE_TTL_S:
+        return None  # stale
+    try:
+        with open(p) as f:
+            return json.load(f)
+    except (json.JSONDecodeError, ValueError):
+        return None
+
+
+def _cache_put(url, body_obj):
+    os.makedirs(CACHE_DIR, exist_ok=True)
+    tmp = _cache_path(url) + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(body_obj, f)
+    os.replace(tmp, _cache_path(url))
+
+
+def api_get(path, key, params=None, tries=5, use_cache=True):
+    """GET returning (json_or_none, headers). Backs off on 429/5xx.
+
+    TTL cache (opt-in via use_cache): a repeat request for the same URL within
+    CACHE_TTL_S reuses the local copy and skips the API call entirely. Used
+    because the NxVET API sends no ETag/Cache-Control, so 304 revalidation isn't
+    available. Keeps re-runs (and the overlapping prior-period fetch) cheap.
+    """
     url = BASE_URL + path
     if params:
         parts = []
@@ -92,6 +133,12 @@ def api_get(path, key, params=None, tries=5):
             else:
                 parts.append(f"{k}={urllib.request.quote(str(v))}")
         url += "?" + "&".join(parts)
+
+    if use_cache:
+        hit = _cache_get(url, time.time())
+        if hit is not None:
+            return hit, {"x-cache": "HIT"}
+
     backoff = 1.0
     for attempt in range(tries):
         req = urllib.request.Request(url, headers={
@@ -99,7 +146,10 @@ def api_get(path, key, params=None, tries=5):
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 body = resp.read().decode("utf-8")
-                return (json.loads(body) if body else None), dict(resp.headers)
+                obj = json.loads(body) if body else None
+                if use_cache:
+                    _cache_put(url, obj)
+                return obj, dict(resp.headers)
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < tries - 1:
                 ra = e.headers.get("Retry-After")

@@ -109,7 +109,16 @@ and leaves the previous ones in place, so the owner builds a history.
 - [ ] Firmware that only differs by trailing `.0` is **not** flagged.
 - [ ] Re-running doesn't change anything in NxVET (it's read-only).
 
+## Keeping API cost low
+
+The collector keeps a small ETag cache in `state/http_cache/` and sends `If-None-Match` on
+repeat calls, so re-runs and the rarely-changing prior-period window mostly return cheap
+`304 Not Modified` responses. Cache the org id in `config.json` so `/auth/me` isn't re-called,
+and fetch only the window you need. Full detail in `reference/caching-and-state.md`.
+
 ## Reference files
 
 - `reference/nxvet-api.md` — endpoints, auth, and the data-format gotchas the collector relies on.
 - `reference/security.md` — secrets, the read-only/local guarantee, what to send if stuck.
+- `reference/caching-and-state.md` — how the tool keeps NxVET API usage (and your server cost) low.
+- `reference/good-practices.md` — honest numbers, timezones, avoiding false health alarms, testing.
