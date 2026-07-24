@@ -1,0 +1,4 @@
+.claude-plugin/
+INSTALL.md
+__pycache__/
+*.pyc
