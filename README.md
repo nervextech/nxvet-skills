@@ -6,7 +6,8 @@ Markdown brief (`SKILL.md`), a few dependency-free helper scripts, and reference
 Hand one to an AI coding assistant (Claude Code, Codex, Cursor, or any LLM) and it builds
 the tool for you.
 
-This repo is also a **Claude Code plugin marketplace**, so you can install a skill by name.
+This repo supports both the **Claude Code plugin marketplace** and
+**[OpenClaw through ClawHub](OPENCLAW.md)**, so you can install a skill by name.
 
 ## Install as a Claude Code plugin
 
@@ -19,6 +20,18 @@ In Claude Code:
 
 Then invoke it anytime with `/voice-notes-to-reminders:voice-notes-to-reminders`.
 Run `/plugin marketplace update nxvet` later to pick up new or updated skills.
+
+## Install with OpenClaw
+
+The skills are published on ClawHub:
+
+```bash
+openclaw skills install @talnirnx/voice-notes-to-reminders
+openclaw skills install @talnirnx/clinic-activity-report
+```
+
+See [OpenClaw and ClawHub support](OPENCLAW.md) for credential setup, invocation,
+security boundaries, global installation, updates, and maintainer publishing notes.
 
 ## Use with any other assistant (no install)
 
