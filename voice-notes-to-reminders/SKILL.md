@@ -1,6 +1,17 @@
 ---
 name: voice-notes-to-reminders
 description: Turn NxVET voice notes / button recordings into LOCAL reminders, calendar events (.ics), and a daily triage note — entirely on the user's own machine, no send paths. Use when someone wants to poll NxVET (labels or NxHub conversations) for spoken notes and turn "follow up with X about Y next Tuesday" into a calendar file + triage line.
+user-invocable: true
+metadata:
+  openclaw:
+    requires:
+      bins:
+        - python3
+      env:
+        - NXVET_API_KEY
+    primaryEnv: NXVET_API_KEY
+    emoji: "🎙️"
+    homepage: https://api.nx.vet/skills.html#voice-notes
 ---
 
 # Voice notes → reminders & calendar (local-only)
@@ -96,7 +107,8 @@ device. Determine this empirically — do not assume:
 
 ### Phase 2 — The poller
 
-A helper is provided: `scripts/nxvet_poll.py` (stdlib-only Python 3; no pip installs). It reads
+A helper is provided: `{baseDir}/scripts/nxvet_poll.py` (stdlib-only Python 3; no pip installs).
+Run it with `python3 {baseDir}/scripts/nxvet_poll.py`. It reads
 `.env` + `config.json`, fetches new recordings for the configured source, skips already-processed
 and still-empty transcripts, and emits new transcripts as JSON for the classifier. Run it or
 adapt it. It must:
@@ -134,7 +146,8 @@ under *Unclear* flagged `[UNCLEAR]` rather than guessing a calendar slot.
 
 ### Phase 4 — Outputs (MVP)
 
-Use `scripts/make_ics.py` to generate calendar files.
+Use `python3 {baseDir}/scripts/make_ics.py --help` to inspect the bundled calendar-file generator,
+then use it to generate calendar files.
 
 1. **Daily triage note** `output/Reminders_YYYY-MM-DD.md` — sections *Scheduled*, *Follow-ups*,
    *Ideas*, *Unclear*; every line quotes the original transcript sentence so the operator can

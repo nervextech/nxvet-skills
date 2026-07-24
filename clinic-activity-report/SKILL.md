@@ -1,6 +1,17 @@
 ---
 name: clinic-activity-report
 description: Generate a plain-English weekly CLINIC ACTIVITY REPORT for a veterinary clinic owner from NxVET data — total recordings, per-device and per-day/hour breakdown, week-over-week trend, and health flags (silent devices, out-of-date firmware, failing webhooks). Read-only and local; nothing is sent or changed. Use when a clinic owner/manager wants a recurring "how's the clinic doing" summary.
+user-invocable: true
+metadata:
+  openclaw:
+    requires:
+      bins:
+        - python3
+      env:
+        - NXVET_API_KEY
+    primaryEnv: NXVET_API_KEY
+    emoji: "📊"
+    homepage: https://api.nx.vet/skills.html#clinic-activity
 ---
 
 # Clinic Activity Report (local, read-only)
@@ -54,12 +65,12 @@ reads. Optionally also a simple self-contained **HTML dashboard**.
 
 ### Phase 1 — Collect the stats
 
-Use `scripts/collect_stats.py` (stdlib-only Python 3; no pip installs). It reads `.env` +
+Use `{baseDir}/scripts/collect_stats.py` (stdlib-only Python 3; no pip installs). It reads `.env` +
 `config.json` and prints a single JSON object with the week's numbers:
 
 ```bash
-python3 scripts/collect_stats.py --days 7        # last 7 days, clinic timezone
-python3 scripts/collect_stats.py --days 7 --end 2026-07-20   # a specific week
+python3 {baseDir}/scripts/collect_stats.py --days 7        # last 7 days, clinic timezone
+python3 {baseDir}/scripts/collect_stats.py --days 7 --end 2026-07-20   # a specific week
 ```
 
 It gathers: total recordings in the window and the **previous** window (for the trend), a
@@ -73,8 +84,8 @@ Two ways, pick based on how the tool runs:
 
 - **Deterministic (headless / scheduled):** pipe the JSON through `scripts/write_report.py`:
   ```bash
-  python3 scripts/collect_stats.py --days 7 \
-    | python3 scripts/write_report.py --out "output/ClinicReport_$(date +%Y-W%V).md"
+  python3 {baseDir}/scripts/collect_stats.py --days 7 \
+    | python3 {baseDir}/scripts/write_report.py --out "output/ClinicReport_$(date +%Y-W%V).md"
   ```
 - **Narrated (interactive):** you (the assistant) read the JSON and write the report yourself,
   adding a short plain-English interpretation at the top ("Quiet week — down 18%, and the
