@@ -160,9 +160,8 @@ def transcript_text(detail):
     if not detail:
         return ""
     # Labels: the raw transcript lives in ownedPatientNotes[] (populated only in
-    # DETAIL responses). Each label typically has two notes — type "Transcript"
-    # (plain text with speaker labels) and type "SOAP" (a JSON string). Prefer
-    # the type field; fall back to "whichever entry isn't JSON" for robustness.
+    # DETAIL responses). Select the type "Transcript" entry, whose content is
+    # plain text with speaker labels. Fall back to a non-JSON entry for robustness.
     # Verified against live production data (2026-07).
     notes_list = detail.get("ownedPatientNotes") or []
     for note in notes_list:
@@ -174,7 +173,7 @@ def transcript_text(detail):
         if not c or c == "{}":
             continue
         if isinstance(parse_maybe_json(c), (dict, list)):
-            continue  # the SOAP/clinical-note JSON — not the raw transcript
+            continue  # structured content — not the raw transcript
         return c
     # NxHub conversations and other shapes:
     for field in ("transcript", "transcription", "text"):

@@ -36,9 +36,8 @@ other call needs. Setup examples: https://api.nx.vet/mcp.html
 ## Data-format gotchas (verified against live production data, 2026-07)
 
 - **Where the transcript actually lives (labels).** NOT in a `transcript` field. A label
-  detail has `ownedPatientNotes[]`, typically two entries: `type: "Transcript"` (plain text
-  with speaker prefixes like `Staff:` / `Vet:` / `Speaker A:`) and `type: "SOAP"` (a JSON
-  **string** — the AI clinical note). Use the `Transcript` entry. `ownedPatientNotes` is
+  detail has `ownedPatientNotes[]`; select the `type: "Transcript"` entry. Its content is
+  plain text with speaker prefixes like `Staff:` / `Vet:` / `Speaker A:`. The field is
   `null` in list responses — always fetch the detail.
 - **`types[]=` silently fails.** The list-labels type filter is `types=` **repeated**
   (`types=ClinicConversation&types=NxHubBatch`). `types[]=X` returns an empty list with
@@ -46,8 +45,8 @@ other call needs. Setup examples: https://api.nx.vet/mcp.html
 - **List rows have no `createdAt`.** Window/sort labels by `fromTime` (epoch **milliseconds**,
   present in list rows), or fall back to the id: label ids are UUIDv7, whose first 48 bits are
   the creation time in epoch ms.
-- **JSON-inside-JSON.** Some fields (`metadata`, SOAP note `content`) are JSON strings *inside*
-  the JSON response — parse them a second time.
+- **JSON-inside-JSON.** The `metadata` field is a JSON string *inside* the JSON response —
+  parse it a second time when you need its fields.
 - **Timestamp units differ.** Labels use epoch-ms `fromTime`/`toTime`; webhooks use ISO 8601.
   Every epoch-ms field in an MCP response has an `...Iso` sibling — prefer the `Iso` field.
 - **Empty until processed.** Notes can be `"{}"` (or the note list empty) until AI processing
