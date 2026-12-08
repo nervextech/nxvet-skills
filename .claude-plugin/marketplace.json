@@ -20,14 +20,7 @@
       "homepage": "https://api.nx.vet/skills.html#voice-notes",
       "repository": "https://github.com/nervextech/nxvet-skills",
       "license": "MIT",
-      "keywords": [
-        "nxvet",
-        "voice-notes",
-        "reminders",
-        "calendar",
-        "ics",
-        "veterinary"
-      ]
+      "keywords": ["nxvet", "voice-notes", "reminders", "calendar", "ics", "veterinary"]
     },
     {
       "name": "clinic-activity-report",
@@ -42,15 +35,7 @@
       "homepage": "https://api.nx.vet/skills.html#clinic-activity-report",
       "repository": "https://github.com/nervextech/nxvet-skills",
       "license": "MIT",
-      "keywords": [
-        "nxvet",
-        "clinic",
-        "report",
-        "analytics",
-        "owner",
-        "dashboard",
-        "veterinary"
-      ]
+      "keywords": ["nxvet", "clinic", "report", "analytics", "owner", "dashboard", "veterinary"]
     },
     {
       "name": "staff-messages-digest",
@@ -65,14 +50,7 @@
       "homepage": "https://api.nx.vet/skills.html#staff-messages-digest",
       "repository": "https://github.com/nervextech/nxvet-skills",
       "license": "MIT",
-      "keywords": [
-        "nxvet",
-        "extero",
-        "messages",
-        "digest",
-        "badge",
-        "veterinary"
-      ]
+      "keywords": ["nxvet", "extero", "messages", "digest", "badge", "veterinary"]
     }
   ]
 }
