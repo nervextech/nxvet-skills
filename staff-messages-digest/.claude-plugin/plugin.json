@@ -1,0 +1,14 @@
+{
+  "name": "staff-messages-digest",
+  "displayName": "Staff Messages Digest",
+  "description": "A plain-English daily digest of your NxVET staff messages (Extero badges and the Messages page): what was sent to you, what you sent and whether it was heard. Read-only and local.",
+  "version": "1.0.0",
+  "author": {
+    "name": "NerveX",
+    "email": "support@nx.vet"
+  },
+  "homepage": "https://api.nx.vet/skills.html#staff-messages-digest",
+  "repository": "https://github.com/nervextech/nxvet-skills",
+  "license": "MIT",
+  "keywords": ["nxvet", "extero", "messages", "digest", "badge", "veterinary"]
+}

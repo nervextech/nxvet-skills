@@ -47,6 +47,7 @@ Each skill's `INSTALL.md` has per-agent notes (Claude Code, Codex, Cursor, plain
 |---|---|
 | [voice-notes-to-reminders](voice-notes-to-reminders/) | Turn NxVET voice notes into **local** reminders, calendar events (`.ics`), and a daily triage note — entirely on your own machine, no send paths. |
 | [clinic-activity-report](clinic-activity-report/) | A weekly plain-English **clinic activity report** for owners/managers — recording volume, per-device and per-day breakdown, week-over-week trend, and health flags (silent devices, old firmware, failing webhooks). Read-only and local. |
+| [staff-messages-digest](staff-messages-digest/) | A plain-English **daily digest of your staff messages** (Extero badges and the Messages page): what colleagues sent you, unread first, and what you sent and whether it was heard. Read-only and local: nothing is sent and no message is marked as read. |
 
 Browse them on the [NxVET Skills gallery](https://api.nx.vet/skills.html).
 
@@ -73,7 +74,8 @@ Browse them on the [NxVET Skills gallery](https://api.nx.vet/skills.html).
 Skills are plain Markdown + standard-library Python — nothing runs at install time, and you (or
 your assistant) can read every line before running it. The `voice-notes-to-reminders` skill is
 local-only: its only network calls are authenticated reads to `https://app.nx.vet`, and it never
-sends email or messages on your behalf.
+sends email or messages on your behalf. The same holds for `clinic-activity-report` and
+`staff-messages-digest`: every skill here is read-only, with no send path.
 
 ## License
 
