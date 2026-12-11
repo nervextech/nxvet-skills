@@ -187,9 +187,9 @@ def slim(message, tz):
     return {
         "id": message.get("id"),
         "at": created.strftime("%Y-%m-%d %H:%M"),
-        "source": message.get("source"),                  # badge | portal | api
+        "source": message.get("source"),                  # device | portal | api
         "from": message.get("fromName") or message.get("fromDeviceName") or "A badge",
-        "fromBadge": message.get("fromDeviceName"),
+        "fromDevice": message.get("fromDeviceName"),
         "toKind": message.get("toKind"),                  # person | group
         "to": message.get("toName"),
         "text": (message.get("text") or "").strip() or None,
@@ -233,7 +233,7 @@ def main():
         "counts": {
             "received": len(received),
             "receivedUnread": sum(1 for m in received if m["unread"]),
-            "receivedFromBadges": sum(1 for m in received if m["source"] == "badge"),
+            "receivedFromDevices": sum(1 for m in received if m["source"] == "device"),
             "receivedWithoutText": sum(1 for m in received if not m["text"]),
             "sent": len(sent),
             "sentHeardOnABadge": states.count("heard"),

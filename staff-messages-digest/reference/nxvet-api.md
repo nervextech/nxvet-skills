@@ -13,7 +13,7 @@ https://api.nx.vet/llms-full.txt section 2.17.
 
 Nothing else. In particular the tool does **not** call `POST .../staff-messages` (send),
 `POST .../staff-messages/read` (mark read), `GET .../{id}/audio` (download audio) or anything
-under `/wearer` (badge check-in).
+under `/check-in` (device check-in).
 
 ## Paging
 
@@ -24,7 +24,7 @@ The list is newest first. `limit` is 200 at most. The answer carries `nextBefore
 ## A message
 
 ```json
-{ "id": "…", "createdAt": "2026-12-08T15:04:05Z", "source": "badge",
+{ "id": "…", "createdAt": "2026-12-08T15:04:05Z", "source": "device",
   "fromUserId": null, "fromName": "Sam Patel", "fromDeviceName": "Treatment",
   "toKind": "person", "toName": "Alex Rivera",
   "text": "Ask Alex if the lab results are back", "durationMs": 2100,

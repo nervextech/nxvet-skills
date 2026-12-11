@@ -31,8 +31,8 @@ def clean(text):
 
 
 def where(message):
-    if message["source"] == "badge":
-        return "on %s" % clean(message["fromBadge"]) if message.get("fromBadge") else "on a badge"
+    if message["source"] == "device":
+        return "on %s" % clean(message["fromDevice"]) if message.get("fromDevice") else "on a badge"
     return "from an app" if message["source"] == "api" else "from the Messages page"
 
 
@@ -57,8 +57,8 @@ def render(data):
         lines += ["No messages to you or from you in this period.", ""]
     else:
         lines.append("- %s for you, %s still unread." % (plural(c["received"], "message"), c["receivedUnread"] or "none"))
-        if c["receivedFromBadges"]:
-            lines.append("- %s said on a badge." % c["receivedFromBadges"])
+        if c["receivedFromDevices"]:
+            lines.append("- %s said on a badge." % c["receivedFromDevices"])
         lines.append("- %s sent by you." % plural(c["sent"], "message"))
         if c["sentMissedOnABadge"]:
             lines.append("- **%s you sent %s missed on a badge.** See below." % (c["sentMissedOnABadge"], "was" if c["sentMissedOnABadge"] == 1 else "were"))
